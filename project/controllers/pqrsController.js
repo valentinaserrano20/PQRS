@@ -1,35 +1,40 @@
-import { getPQRS } from "../models/pqrsModel.js";
-
+import {actualizarPQRS, crearPQRS, eliminarPQRS, obtenerPQRS, obtenerPQRSbyID} from '../models/pqrsModel.js'
 
 export const listPQRS = (req, res) => {
+    res.status(200).json({ success: true, message: "User created",
+                "mensaje": "Listando PQRS en el controlador, niña",
+        "data": obtenerPQRS()
+    }); 
     res.json({
-        "mensaje": "Listando PQRS en el controlador, niña",
-        "data": getPQRS(),
+
+    });
+    
+};
+
+export const listPQRSbyID = (req, res) => {
+    res.json({
+        "mensaje": "Listando PQRS por id en el controlador",
+        "data": obtenerPQRSbyID(),
     });
 };
 
-// export const listPQRSbyID = (req, res) => {
-//     res.json({
-//         "mensaje": "Listando PQRS por id en el controlador",
-//         "data": getPQRSbyID,
-//     });
-// };
+export const createPQRS = (req, res) => {
+    res.json({
+        "mensaje": "Creando PQRS en el controlador",
+        "data": crearPQRS(),
+    });
+};
 
-// export const createPQRS = (req, res) => {
-//     res.json({
-//         "mensaje": "Creando PQRS en el controlador",
-//     });
-// };
+export const updatePQRS = (req, res) => {
+    res.json({
+        "mensaje": "Actualizando un PQRS en el controlador",
+        "data": actualizarPQRS(),
+    });
+};
 
-// export const updatePQRS = (req, res) => {
-//     res.json({
-//         "mensaje": "Actualizando un PQRS en el controlador",
-//     });
-// };
-
-// export const deletePQRS = (req, res) => {
-//     res.json({
-//         "mensaje": "Eliminando un PQRS en el controlador",
-//         data: deletePQRS,
-//     });
-// }; 
+export const deletePQRS = (req, res) => {
+    res.json({
+        "mensaje": "Eliminando un PQRS en el controlador",
+        data: eliminarPQRS(),
+    });
+}; 

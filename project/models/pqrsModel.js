@@ -22,15 +22,43 @@ const PQRS = [
 ]
 
 
-export const getPQRS = () => {
+export const obtenerPQRS = () => {
     return PQRS;
 }
 
-export const getPQRSbyID = (id) => {
+export const obtenerPQRSbyID = (id) => {
     return PQRS.find((u) => u.id === id);
 }
 
-export const deletePQRS = (id) => {
+export const crearPQRS = (tittle, description) => {
+    // Generar ID autoincremental de forma segura
+    const nuevoId = PQRS.length > 0 ? PQRS[PQRS.length - 1].id + 1 : 1;
+
+    const nuevaPQRS = {
+        id: nuevoId,
+        tittle: tittle,
+        description: description
+    };
+
+    PQRS.push(nuevaPQRS); // Agrega el nuevo objeto al final del arreglo
+    return nuevaPQRS; // Retorna el objeto creado para confirmación
+};
+
+
+export const actualizarPQRS = (id, updatedFields) => {
+    const index = PQRS.findIndex((u) => u.id === parseInt(id));
+
+    if (index !== -1) {
+        // Creamos el objeto actualizado manteniendo el ID original e inyectando los cambios
+        PQRS[index] = { ...PQRS[index], ...updatedFields };
+        return PQRS[index]; // Retorna el objeto ya modificado
+    }
+
+    return null; // Retorna null si el ID no existía
+};
+
+
+export const eliminarPQRS = (id) => {
     //con findIndex busca dentro del arreglo y devuelve el indice que le entreguemos en la url, ya que la url recibe los paraetros como texto parseamos como numero y comparamos para que sea igual
     const index = PQRS.findIndex((u) => u.id === parseInt(id));
     //si es indice es diferente a -1, significa que existe
@@ -41,3 +69,4 @@ export const deletePQRS = (id) => {
     }
     return false;
 };
+
